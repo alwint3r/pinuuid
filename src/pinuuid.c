@@ -7,28 +7,28 @@
 #include <synchapi.h>
 #include <windows.h>
 #else
-#include <time.h>
 #include <pthread.h>
+#include <time.h>
 #endif
 
 #include "pinrad.h"
 
 #ifdef _WIN32
 static uint64_t get_timestamp_ms(void) {
-	FILETIME ft;
-	ULARGE_INTEGER uli;
-	GetSystemTimeAsFileTime(&ft);
-	uli.LowPart = ft.dwLowDateTime;
-	uli.HighPart = ft.dwHighDateTime;
-	return uli.QuadPart / 10000ULL - 11644473600000ULL;
+  FILETIME ft;
+  ULARGE_INTEGER uli;
+  GetSystemTimeAsFileTime(&ft);
+  uli.LowPart = ft.dwLowDateTime;
+  uli.HighPart = ft.dwHighDateTime;
+  return uli.QuadPart / 10000ULL - 11644473600000ULL;
 }
 #else
 static uint64_t get_timestamp_ms(void) {
-	struct timespec ts;
-	if (clock_gettime(CLOCK_REALTIME, &ts) != 0) {
-		return 0;
-	}
-	return (uint64_t)ts.tv_sec * 1000 + (uint64_t)ts.tv_nsec / 1000000;
+  struct timespec ts;
+  if (clock_gettime(CLOCK_REALTIME, &ts) != 0) {
+    return 0;
+  }
+  return (uint64_t)ts.tv_sec * 1000 + (uint64_t)ts.tv_nsec / 1000000;
 }
 #endif
 
