@@ -1,0 +1,8 @@
+prefix
+build
+*.a
+*.o
+*.obj
+*.dylib
+*.dll
+*.so
